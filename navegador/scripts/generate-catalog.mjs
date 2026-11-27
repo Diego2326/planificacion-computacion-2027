@@ -83,7 +83,8 @@ for (const level of levels) {
         : markdown;
       const sheets = [...section.matchAll(/- \[Hoja (\d+): (.*?) \(PDF\)\]\(([^)]+\.pdf)\)/g)]
         .map((match) => {
-          const absolutePdf = path.resolve(path.dirname(guidePath), match[3]);
+          const sourceDir = guideMarkdown ? path.dirname(guidePath) : gradeDir;
+          const absolutePdf = path.resolve(sourceDir, match[3]);
           const relativePdf = path.relative(repoRoot, absolutePdf);
           return {
             number: Number(match[1]),
