@@ -37,7 +37,7 @@ El mapa general presenta la progresión prevista para los 11 grados. Cada índic
 - Las actividades digitales tienen alternativas en cuaderno o papel.
 - No se requiere Internet en casa, cuentas personales de estudiante ni publicación en línea.
 
-Cada plan incluye dosificación por clases, ejercicios de cuaderno, hojas imprimibles con claves, tareas sin computadora, prácticas digitales, evaluaciones, productos, rúbricas y ponderación sugerida. Las fechas se cotejaron con el calendario institucional 2027 incluido en el repositorio; las cantidades de períodos son máximos potenciales y dependen del horario semanal real.
+Cada plan incluye dosificación por clases, ejercicios de cuaderno, tareas sin computadora, prácticas digitales, evaluaciones, productos, rúbricas y ponderación sugerida. Las hojas de trabajo PDF y sus claves docentes están separadas de los planes; las guías de Básico y Bachillerato se encuentran junto a sus materiales imprimibles. Las fechas se cotejaron con el calendario institucional 2027 incluido en el repositorio; las cantidades de períodos son máximos potenciales y dependen del horario semanal real.
 
 Cada bimestre incorpora conceptos clave y una cápsula breve de historia de la computación, conectada con la práctica de la unidad y graduada por edad. Se propone usarla dentro de una sesión, sin sumar períodos.
 

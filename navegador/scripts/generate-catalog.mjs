@@ -64,6 +64,9 @@ for (const level of levels) {
 
   for (const slug of dirs) {
     const gradeDir = path.join(levelPath, slug);
+    const guidePath = path.join(repoRoot, 'Materiales_para_imprimir', level.folder, slug,
+      `Guia_docente_hojas_${slug}_2027.md`);
+    const guideMarkdown = await exists(guidePath) ? await readFile(guidePath, 'utf8') : '';
     const id = `${level.folder.toLowerCase()}-${slug}`;
     const planFiles = [];
     for (let b = 1; b <= 4; b += 1) {
@@ -75,9 +78,13 @@ for (const level of levels) {
       const markdownOutput = path.join(publicDir, markdownRelativePath);
       await mkdir(path.dirname(markdownOutput), { recursive: true });
       await writeFile(markdownOutput, browserMarkdown);
-      const sheets = [...markdown.matchAll(/- \[Hoja (\d+): (.*?) \(PDF\)\]\(([^)]+\.pdf)\)/g)]
+      const section = guideMarkdown
+        ? guideMarkdown.split(/^## /m).find((block) => block.startsWith(`${bimester}\n`)) ?? ''
+        : markdown;
+      const sheets = [...section.matchAll(/- \[Hoja (\d+): (.*?) \(PDF\)\]\(([^)]+\.pdf)\)/g)]
         .map((match) => {
-          const relativePdf = path.normalize(path.join(level.folder, slug, match[3]));
+          const absolutePdf = path.resolve(path.dirname(guidePath), match[3]);
+          const relativePdf = path.relative(repoRoot, absolutePdf);
           return {
             number: Number(match[1]),
             title: match[2].trim(),
